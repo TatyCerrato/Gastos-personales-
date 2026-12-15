@@ -1,4 +1,4 @@
-const CACHE = 'control-financiero-v2';
+const CACHE = 'control-financiero-v3';
 const FILES = [
   './',
   './index.html',
@@ -10,6 +10,14 @@ const FILES = [
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(key => key.startsWith('control-financiero-') && key !== CACHE).map(key => caches.delete(key)))
+    )
+  );
 });
 
 self.addEventListener('fetch', e => {
