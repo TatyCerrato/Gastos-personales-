@@ -1,0 +1,14 @@
+MI CONTROL FINANCIERO PERSONAL
+
+Contenido:
+- index.html: aplicación.
+- manifest.webmanifest y sw.js: archivos para instalación como PWA cuando se publique en HTTPS.
+
+PRUEBA RÁPIDA:
+1. Extrae el ZIP.
+2. Abre index.html en un navegador compatible para probar las funciones.
+3. Los datos se guardan localmente en el navegador del dispositivo.
+
+INSTALACIÓN COMO APP EN ANDROID:
+Para que aparezca "Instalar aplicación" o "Añadir a pantalla de inicio" como una app real, los tres archivos deben estar publicados en una dirección HTTPS. Luego abre esa dirección en Chrome Android, toca ⋮ y elige "Instalar aplicación" o "Añadir a pantalla de inicio".
+No subas tus registros financieros a una página pública. Esta versión guarda los movimientos localmente en el navegador y ofrece exportación CSV y copia JSON.
