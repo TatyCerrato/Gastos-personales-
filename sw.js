@@ -1,4 +1,4 @@
-const CACHE = 'control-financiero-v5';
+const CACHE = 'control-financiero-v6';
 const FILES = [
   './',
   './index.html',

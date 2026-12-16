@@ -1,10 +1,10 @@
 {
-  "name": "Mi control financiero personal",
-  "short_name": "Mis gastos",
+  "name": "Sistema de control financiero",
+  "short_name": "Finanzas",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f9e9f1",
-  "theme_color": "#4b1688",
+  "background_color": "#f3f6f8",
+  "theme_color": "#18354b",
   "description": "Control de ingresos, gastos y ahorros personales",
   "icons": [
     {
