@@ -48,7 +48,7 @@ footer{text-align:center;color:#8b8095;font-size:10px;padding:20px}
 <div class="panel"><h2>📊 ¿En qué estás gastando?</h2><div id="categorySummary"></div></div>
 </section>
 <section id="entry" class="hidden">
-<div class="panel"><div class="sectionhead"><h2 id="formTitle">Registrar gasto</h2><button class="tab" onclick="showPage('home')">Cerrar</button></div>
+<div class="panel"><div class="sectionhead"><h2 id="formTitle">Registrar movimiento</h2><button class="tab" onclick="showPage('home')">Cerrar</button></div>
 <form id="movementForm">
 <input type="hidden" id="kind" value="expense">
 <div class="two"><div><label>Tipo</label><select id="type"><option value="expense">Gasto</option><option value="income">Ingreso</option><option value="saving">Ahorro</option><option value="debt">Pago de deuda</option></select></div><div><label>Fecha</label><input id="date" type="date" required></div></div>
@@ -73,7 +73,7 @@ function save(){localStorage.setItem('finanzas_personales_v1',JSON.stringify(dat
 function monthItems(m){return data.items.filter(x=>x.date.startsWith(m))}
 function sums(items){return {income:items.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),expense:items.filter(x=>x.type==='expense'||x.type==='debt').reduce((a,x)=>a+x.amount,0),saving:items.filter(x=>x.type==='saving').reduce((a,x)=>a+x.amount,0)}}
 function showPage(p){['home','entry','history','reports','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='history')renderHistory();if(p==='reports')renderReport();if(p==='settings'){$('budget').value=data.budget||'';$('goal').value=data.goal||''}}
-function openForm(t){showPage('entry');$('type').value=t;$('kind').value=t;$('formTitle').textContent=({expense:'Registrar gasto',income:'Registrar ingreso',saving:'Registrar ahorro',debt:'Registrar pago de deuda'})[t];fillCats();$('date').value=today;$('description').value='';$('amount').value='';$('notes').value=''}
+function openForm(t){showPage('entry');$('type').value=t;$('kind').value=t;$('formTitle').textContent=({expense:'Registrar movimiento',income:'Registrar ingreso',saving:'Registrar ahorro',debt:'Registrar pago de deuda'})[t];fillCats();$('date').value=today;$('description').value='';$('amount').value='';$('notes').value=''}
 function fillCats(){let t=$('type').value;$('category').innerHTML=cats[t].map(c=>`<option>${c}</option>`).join('');}
 $('type').addEventListener('change',fillCats);
 $('movementForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('amount').value);if(!amount||amount<=0)return;data.items.push({id:Date.now(),type:$('type').value,date:$('date').value,category:$('category').value,description:$('description').value.trim(),amount,payment:$('payment').value,notes:$('notes').value.trim()});save();showPage('home')});
