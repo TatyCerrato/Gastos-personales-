@@ -68,7 +68,7 @@ footer{text-align:center;color:#82919a;font-size:10px;padding:20px}
 </main>
 <nav><button class="active" data-page="home" onclick="showPage('home')"><b>Inicio</b></button><button data-page="entry" onclick="openForm('expense')"><b>Registrar</b></button><button data-page="history" onclick="showPage('history')"><b>Historial</b></button><button data-page="reports" onclick="showPage('reports')"><b>Reportes</b></button><button data-page="settings" onclick="showPage('settings')"><b>Ajustes</b></button></nav>
 <script>
-const cats={expense:['Suscripciones','Supermercado','Gasolina','Medicamentos','Internet','Mascotas','Compras en línea','Gastos hormiga','Salud','Entretenimiento','Ropa y cuidado personal','Hogar','Imprevistos','Otros'],income:['Salario','Ingresos adicionales','Regalos','Otros ingresos'],saving:['Ahorro personal','Fondo de emergencia','Meta de ahorro'],debt:['Tarjeta de crédito','Préstamo','Otra deuda']};
+const cats={expense:['Pago de tarjeta','Supermercado','Gasolina','Medicamentos','Mascotas','Compras en línea','Gastos hormiga','Salud','Entretenimiento','Ropa y cuidado personal','Hogar','Imprevistos','Otros'],income:['Salario','Ingresos adicionales','Regalos','Otros ingresos'],saving:['Ahorro personal','Fondo de emergencia','Meta de ahorro'],debt:['Tarjeta de crédito','Préstamo','Otra deuda']};
 let data=JSON.parse(localStorage.getItem('finanzas_personales_v1')||'{"items":[],"budget":0,"goal":0}');
 const $=id=>document.getElementById(id), money=n=>'L '+Number(n||0).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2}), today=new Date().toISOString().slice(0,10), monthNow=today.slice(0,7);
 function save(){localStorage.setItem('finanzas_personales_v1',JSON.stringify(data));render()}
