@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#18354b">
+<meta name="theme-color" content="#edf2ee">
 <meta name="description" content="Control personal de ingresos, gastos y ahorros">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -34,6 +34,39 @@ footer{text-align:center;color:#82918a;font-size:10px;padding:20px}
 @media(min-width:760px){body{padding:0 0 0 232px}header{position:sticky;top:0;z-index:4;padding:14px 30px}.brand{font-size:10px}.title{font-size:20px}.subtitle{font-size:12px}.wrap{padding:28px 34px}.welcome{padding:32px 34px}.welcome h1{font-size:32px;max-width:440px}.welcome p{max-width:430px}.cards{grid-template-columns:repeat(4,1fr)}.quick-grid{grid-template-columns:repeat(3,1fr);gap:14px}.quick-card{min-height:130px;padding:18px}.quick-card strong{font-size:14px}nav{top:0;right:auto;bottom:0;width:232px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:155px 14px 18px;border:0;background:var(--navy-deep)}nav button{color:#c5d2db;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:8px;font-size:13px}nav button:hover{background:#ffffff12;color:white}nav button b{font-size:13px;font-weight:600}nav button.active{background:#ffffff12;color:#fff;border-left:3px solid var(--honey);border-radius:0 8px 8px 0}.panel{padding:20px}}
 @media(min-width:760px){nav:before{content:"FINANZAS PERSONALES";position:absolute;top:28px;left:28px;color:#c5d2db;font-size:11px;font-weight:800;letter-spacing:1.2px}}
 @media(max-width:420px){.wrap{padding:14px}.welcome{padding:22px 18px}.welcome h1{font-size:24px}.metric{padding:13px}.metric .value{font-size:16px}.two{gap:8px}.panel{padding:14px}.monthline{font-size:17px}.quick-card{min-height:105px;padding:13px}}
+:root{--ink:#1d302d;--navy:#25453e;--navy-deep:#1c3833;--navy-soft:#356257;--green:#347c61;--green-bright:#4b9874;--green-pale:#e2eee6;--honey:#d8aa54;--honey-pale:#f6efdE;--paper:#edf2ee;--canvas:#edf2ee;--muted:#75857d;--line:#e4eae5;--shadow-raised:7px 7px 16px #cbd4cd,-7px -7px 16px #fff;--shadow-soft:4px 4px 10px #d2dad3,-4px -4px 10px #fff}
+body{background:var(--canvas);color:var(--ink)}
+header{background:var(--canvas);border-bottom-color:transparent}
+.welcome{background:linear-gradient(125deg,#203f39,#315e50 74%,#3d715b);border:1px solid #ffffff20;border-radius:22px;box-shadow:9px 10px 22px #bcc9bf,-5px -5px 16px #fff}
+.welcome:after{border-color:#e6b64f24}
+.cards{gap:14px}
+.metric,.panel{background:var(--paper);border:1px solid #e6ece7;border-radius:18px;box-shadow:var(--shadow-raised)}
+.metric{border-left:3px solid var(--green)}
+.metric.green{border-left-color:var(--green)}.metric.blue{border-left-color:#6f9eae}.metric.pink{border-left-color:#c47a79}.metric.yellow{border-left-color:var(--honey)}
+.quick-card{background:var(--paper);border:1px solid #e6ece7;border-radius:17px;box-shadow:var(--shadow-soft);transition:transform .18s,border-color .18s,box-shadow .18s}
+.quick-card:hover{transform:translateY(-2px);border-color:#c3d6c8;box-shadow:var(--shadow-raised)}
+.quick-icon{border-radius:13px;background:linear-gradient(145deg,#e7f2e9,#dce9df);box-shadow:inset 2px 2px 5px #cbd8ce,inset -2px -2px 5px #fff}
+.quick-card:nth-child(3n) .quick-icon,.quick-card:nth-child(6n) .quick-icon{background:linear-gradient(145deg,#f8f2e3,#eee5cf);box-shadow:inset 2px 2px 5px #ddd3ba,inset -2px -2px 5px #fff}
+button,.btn{border:1px solid #e1e9e2;border-radius:12px;background:var(--paper);color:var(--navy);box-shadow:var(--shadow-soft);transition:background .18s,transform .18s,box-shadow .18s,color .18s}
+button:hover{background:#e8efe9;box-shadow:var(--shadow-raised);color:var(--green)}
+button:active{transform:scale(.98);box-shadow:inset 3px 3px 7px #cbd4cd,inset -3px -3px 7px #fff}
+button:focus-visible,.btn:focus-visible{outline:3px solid #65a985;outline-offset:3px}
+.add,.add:hover{background:linear-gradient(135deg,#438b69,#327456);color:#fff;border-color:#4c9270;box-shadow:5px 5px 12px #173a3266,-4px -4px 10px #ffffff28}
+.add:active{box-shadow:inset 3px 3px 7px #285942,inset -3px -3px 7px #69a985}
+.tab{background:var(--paper);color:var(--navy);border:1px solid #e1e9e2;box-shadow:var(--shadow-soft)}
+.tab:hover{background:var(--green-pale);color:var(--green)}
+.tab.active{background:var(--navy);color:#fff;box-shadow:inset 2px 2px 5px #142b27,inset -2px -2px 5px #42665c}
+input,select,textarea{background:#eaf0eb;border:1px solid #e2e9e3;border-radius:11px;box-shadow:inset 3px 3px 7px #d1dad2,inset -3px -3px 7px #fff}
+input:focus,select:focus,textarea:focus{border-color:#77a88b;box-shadow:inset 2px 2px 5px #d1dad2,inset -2px -2px 5px #fff,0 0 0 3px #4b987426}
+.cat{box-shadow:inset 2px 2px 5px #cbd8ce,inset -2px -2px 5px #fff}
+.progress{background:#e2e9e3;box-shadow:inset 2px 2px 5px #cbd4cd,inset -2px -2px 5px #fff}
+nav{background:var(--canvas);border-top-color:#e3e9e3;box-shadow:0 -5px 15px #cbd4cd66}
+nav button{background:transparent;border-color:transparent;box-shadow:none}
+nav button:hover{background:#e3ece5;color:var(--green);box-shadow:var(--shadow-soft)}
+nav button.active{background:#e1ebe3;color:var(--green);box-shadow:inset 3px 3px 7px #cbd4cd,inset -3px -3px 7px #fff}
+.note{background:#f4efdf;border-color:#e8dfc7;border-radius:14px;box-shadow:var(--shadow-soft)}
+@media(min-width:760px){nav{background:var(--navy-deep);box-shadow:5px 0 18px #17352b22}nav button{background:transparent;color:#c5d2db;box-shadow:none}nav button:hover{background:#ffffff12;color:white;box-shadow:none}nav button.active{background:#ffffff12;color:#fff;box-shadow:inset 3px 0 0 var(--honey)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
