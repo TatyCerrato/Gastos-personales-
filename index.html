@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#edf2ee">
+<meta name="theme-color" content="#eef3fc">
 <meta name="description" content="Control personal de ingresos, gastos y ahorros">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -66,6 +66,35 @@ nav button:hover{background:#e3ece5;color:var(--green);box-shadow:var(--shadow-s
 nav button.active{background:#e1ebe3;color:var(--green);box-shadow:inset 3px 3px 7px #cbd4cd,inset -3px -3px 7px #fff}
 .note{background:#f4efdf;border-color:#e8dfc7;border-radius:14px;box-shadow:var(--shadow-soft)}
 @media(min-width:760px){nav{background:var(--navy-deep);box-shadow:5px 0 18px #17352b22}nav button{background:transparent;color:#c5d2db;box-shadow:none}nav button:hover{background:#ffffff12;color:white;box-shadow:none}nav button.active{background:#ffffff12;color:#fff;box-shadow:inset 3px 0 0 var(--honey)}}
+:root{--ink:#172b4d;--navy:#1746a2;--navy-deep:#102f73;--navy-soft:#2857b5;--green:#18804a;--green-bright:#24a05a;--green-pale:#e8f5ec;--honey:#f2c94c;--honey-pale:#fff7d6;--positive:#18804a;--negative:#b84e4e;--paper:#f7f9ff;--canvas:#eef3fc;--muted:#65748b;--line:#dce5f3;--shadow-raised:7px 7px 16px #cfd8e8,-7px -7px 16px #fff;--shadow-soft:4px 4px 10px #d5deed,-4px -4px 10px #fff}
+body{background:var(--canvas);color:var(--ink)}
+header{background:var(--canvas);border-bottom-color:transparent}
+.welcome{background:linear-gradient(125deg,#12377f,#1746a2 74%,#2857b5);border:1px solid #ffffff20;border-radius:22px;box-shadow:9px 10px 22px #c2cde0,-5px -5px 16px #fff}
+.welcome:after{border-color:#f2c94c35}
+.metric,.panel{background:var(--paper);border-color:#e1e8f4;box-shadow:var(--shadow-raised)}
+.metric.blue{border-left-color:var(--navy-soft)}.metric.pink{border-left-color:var(--navy)}
+.quick-card{background:var(--paper);border-color:#e1e8f4;box-shadow:var(--shadow-soft)}
+.quick-card:hover{border-color:#a8c9b2;box-shadow:var(--shadow-raised)}
+.quick-icon{background:linear-gradient(145deg,#e8f5ec,#d8ebdf);box-shadow:inset 2px 2px 5px #cbd9d0,inset -2px -2px 5px #fff}
+.quick-card:nth-child(3n) .quick-icon,.quick-card:nth-child(6n) .quick-icon{background:linear-gradient(145deg,#fff8df,#f5e9b8);color:#795b00;box-shadow:inset 2px 2px 5px #e1d8b7,inset -2px -2px 5px #fff}
+button,.btn{border-color:#dce5f3;background:var(--paper);color:var(--navy);box-shadow:var(--shadow-soft)}
+button:hover{background:#e8effb;box-shadow:var(--shadow-raised);color:var(--green)}
+button:active{box-shadow:inset 3px 3px 7px #cfd8e8,inset -3px -3px 7px #fff}
+button:focus-visible,.btn:focus-visible{outline-color:#53a874}
+.add,.add:hover{background:linear-gradient(135deg,#24a05a,#18804a);border-color:#18804a;box-shadow:5px 5px 12px #123d2a66,-4px -4px 10px #ffffff28}
+.add:active{box-shadow:inset 3px 3px 7px #12633a,inset -3px -3px 7px #52b879}
+.tab{border-color:#dce5f3}
+.tab.active{background:var(--navy);box-shadow:inset 2px 2px 5px #102f73,inset -2px -2px 5px #3867bc}
+input,select,textarea{background:#f0f4fc;border-color:#dce5f3;box-shadow:inset 3px 3px 7px #d5deed,inset -3px -3px 7px #fff}
+input:focus,select:focus,textarea:focus{border-color:#53a874;box-shadow:inset 2px 2px 5px #d5deed,inset -2px -2px 5px #fff,0 0 0 3px #18804a26}
+.cat{box-shadow:inset 2px 2px 5px #cbd9d0,inset -2px -2px 5px #fff}
+.progress{background:#e2e9f5;box-shadow:inset 2px 2px 5px #cfd8e8,inset -2px -2px 5px #fff}
+nav{background:var(--canvas);border-top-color:#dce5f3;box-shadow:0 -5px 15px #c4cfe166}
+nav button:hover{background:#e8f5ec;color:var(--green)}
+nav button.active{background:#e1edf9;color:var(--navy);box-shadow:inset 3px 3px 7px #cfd8e8,inset -3px -3px 7px #fff}
+.note{background:var(--honey-pale);border-color:#ebd888;box-shadow:var(--shadow-soft)}
+footer{color:var(--muted)}
+@media(min-width:760px){nav{background:var(--navy-deep);box-shadow:5px 0 18px #102f7322}nav button{color:#d4def1}nav button:hover{background:#ffffff12;color:white;box-shadow:none}nav button.active{background:#ffffff12;color:#fff;box-shadow:inset 3px 0 0 var(--honey)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -105,7 +134,7 @@ nav button.active{background:#e1ebe3;color:var(--green);box-shadow:inset 3px 3px
 <button class="add bigbtn" type="submit">Guardar movimiento</button>
 </form></div></section>
 <section id="history" class="hidden"><div class="panel"><h2>Historial de movimientos</h2><div class="two"><div><label>Mes</label><input id="filterMonth" type="month"></div><div><label>Tipo</label><select id="filterType"><option value="all">Todos</option><option value="expense">Gastos</option><option value="income">Ingresos</option><option value="saving">Ahorros</option><option value="debt">Deudas</option></select></div></div><div id="historyList"></div></div></section>
-<section id="reports" class="hidden"><div class="panel"><h2>Resumen mensual</h2><label>Selecciona el mes</label><input id="reportMonth" type="month"><div id="reportContent"></div></div><div class="panel"><h2>Exportación y respaldo</h2><p class="muted">Descarga una copia de tus movimientos para guardarla o abrirla en Excel.</p><div class="two"><button onclick="exportCSV()">Exportar a Excel (CSV)</button><button style="background:#387c9c" onclick="backup()">Copia de seguridad</button></div><p><label class="btn" style="display:block;text-align:center;background:#387c9c">Restaurar copia JSON<input id="restoreFile" type="file" accept=".json,application/json" hidden></label></p></div></section>
+<section id="reports" class="hidden"><div class="panel"><h2>Resumen mensual</h2><label>Selecciona el mes</label><input id="reportMonth" type="month"><div id="reportContent"></div></div><div class="panel"><h2>Exportación y respaldo</h2><p class="muted">Descarga una copia de tus movimientos para guardarla o abrirla en Excel.</p><div class="two"><button onclick="exportCSV()">Exportar a Excel (CSV)</button><button style="background:var(--navy)" onclick="backup()">Copia de seguridad</button></div><p><label class="btn" style="display:block;text-align:center;background:var(--navy)">Restaurar copia JSON<input id="restoreFile" type="file" accept=".json,application/json" hidden></label></p></div></section>
 <section id="settings" class="hidden"><div class="panel"><h2>Presupuesto y metas</h2><form id="settingsForm"><div><label>Presupuesto mensual (L)</label><input id="budget" type="number" min="0" step=".01" placeholder="Ej. 15000"></div><div><label>Meta de ahorro mensual (L)</label><input id="goal" type="number" min="0" step=".01" placeholder="Ej. 2000"></div><button class="bigbtn">Guardar configuración</button></form></div><div class="panel"><h2>Administración</h2><p class="muted">Tus movimientos se guardan en este navegador, en este dispositivo.</p><button style="background:#a44343" onclick="clearData()">Borrar todos mis registros</button></div><div class="note">Consejo: descarga una copia de seguridad periódicamente para no perder tus registros si cambias de teléfono o navegador.</div></section>
 <footer>Sistema de control de finanzas personales</footer>
 </main>

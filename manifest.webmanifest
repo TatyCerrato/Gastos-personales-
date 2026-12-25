@@ -3,8 +3,8 @@
   "short_name": "Finanzas",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#edf2ee",
-  "theme_color": "#edf2ee",
+  "background_color": "#eef3fc",
+  "theme_color": "#1746a2",
   "description": "Control de ingresos, gastos y ahorros personales",
   "icons": [
     {
