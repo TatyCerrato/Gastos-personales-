@@ -96,6 +96,8 @@ nav button.active{background:#e1edf9;color:var(--navy);box-shadow:inset 3px 3px 
 footer{color:var(--muted)}
 @media(min-width:760px){nav{background:var(--navy-deep);box-shadow:5px 0 18px #102f7322}nav button{color:#d4def1}nav button:hover{background:#ffffff12;color:white;box-shadow:none}nav button.active{background:#ffffff12;color:#fff;box-shadow:inset 3px 0 0 var(--honey)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.report-action{background:var(--navy);color:#fff}
+.report-action:hover{background:var(--navy-soft);color:#fff}
 </style>
 </head>
 <body>
@@ -134,7 +136,7 @@ footer{color:var(--muted)}
 <button class="add bigbtn" type="submit">Guardar movimiento</button>
 </form></div></section>
 <section id="history" class="hidden"><div class="panel"><h2>Historial de movimientos</h2><div class="two"><div><label>Mes</label><input id="filterMonth" type="month"></div><div><label>Tipo</label><select id="filterType"><option value="all">Todos</option><option value="expense">Gastos</option><option value="income">Ingresos</option><option value="saving">Ahorros</option><option value="debt">Deudas</option></select></div></div><div id="historyList"></div></div></section>
-<section id="reports" class="hidden"><div class="panel"><h2>Resumen mensual</h2><label>Selecciona el mes</label><input id="reportMonth" type="month"><div id="reportContent"></div></div><div class="panel"><h2>Exportación y respaldo</h2><p class="muted">Descarga una copia de tus movimientos para guardarla o abrirla en Excel.</p><div class="two"><button onclick="exportCSV()">Exportar a Excel (CSV)</button><button style="background:var(--navy)" onclick="backup()">Copia de seguridad</button></div><p><label class="btn" style="display:block;text-align:center;background:var(--navy)">Restaurar copia JSON<input id="restoreFile" type="file" accept=".json,application/json" hidden></label></p></div></section>
+<section id="reports" class="hidden"><div class="panel"><h2>Resumen mensual</h2><label>Selecciona el mes</label><input id="reportMonth" type="month"><div id="reportContent"></div></div><div class="panel"><h2>Exportación y respaldo</h2><p class="muted">Descarga una copia de tus movimientos para guardarla o abrirla en Excel.</p><div class="two"><button onclick="exportCSV()">Exportar a Excel (CSV)</button><button class="report-action" onclick="backup()">Copia de seguridad</button></div><p><label class="btn report-action" style="display:block;text-align:center">Restaurar copia JSON<input id="restoreFile" type="file" accept=".json,application/json" hidden></label></p></div></section>
 <section id="settings" class="hidden"><div class="panel"><h2>Presupuesto y metas</h2><form id="settingsForm"><div><label>Presupuesto mensual (L)</label><input id="budget" type="number" min="0" step=".01" placeholder="Ej. 15000"></div><div><label>Meta de ahorro mensual (L)</label><input id="goal" type="number" min="0" step=".01" placeholder="Ej. 2000"></div><button class="bigbtn">Guardar configuración</button></form></div><div class="panel"><h2>Administración</h2><p class="muted">Tus movimientos se guardan en este navegador, en este dispositivo.</p><button style="background:#a44343" onclick="clearData()">Borrar todos mis registros</button></div><div class="note">Consejo: descarga una copia de seguridad periódicamente para no perder tus registros si cambias de teléfono o navegador.</div></section>
 <footer>Sistema de control de finanzas personales</footer>
 </main>
